@@ -1,102 +1,151 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+export default function CourseWebsite() {
+  const courses = [
+    {
+      id: 1,
+      title: "Web Development Bootcamp",
+      desc: "Learn HTML, CSS, JavaScript, and React from scratch.",
+      price: 99,
+      img: "web.jpg",
+    },
+    {
+      id: 2,
+      title: "Data Science with Python",
+      desc: "Master data analysis, visualization, and machine learning.",
+      price: 120,
+      img: "pyton.jpg",
+    },
+    {
+      id: 3,
+      title: "UI/UX Design Fundamentals",
+      desc: "Create stunning user interfaces and smooth user experiences.",
+      price: 80,
+      img: "dd.jpg",
+    },
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+    <div className="bg-gray-50 text-gray-800">
+      {/* Navbar */}
+      <header className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 shadow-md fixed top-0 w-full z-50">
+        <nav className="container mx-auto flex justify-between items-center">
+          <div className="flex items-center space-x-2">
+            <img
+              src="web.jpg"
+              alt="Logo"
+              className="w-10 h-10 rounded-full shadow-md"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+            <h1 className="text-2xl font-bold">EduLearn</h1>
+          </div>
+
+          <div className="space-x-4 font-medium">
+            <a href="#home" className="hover:text-yellow-300">Home</a>
+            <a href="#courses" className="hover:text-yellow-300">Courses</a>
+            <a href="#features" className="hover:text-yellow-300">Features</a>
+            <a href="#about" className="hover:text-yellow-300">About</a>
+            <a href="#contact" className="hover:text-yellow-300">Contact</a>
+          </div>
+        </nav>
+      </header>
+
+      <main className="pt-20">
+        {/* Hero Section */}
+        <section id="home" className="text-center py-20 bg-gradient-to-r from-purple-100 to-indigo-100">
+          <h2 className="text-5xl font-extrabold mb-4 text-indigo-700">Welcome to EduLearn</h2>
+          <p className="text-lg text-gray-700 mb-6">
+            Learn new skills anytime, anywhere with our online courses.
+          </p>
+          <img
+            src="xi.jpg"
+            alt="Learning"
+            className="rounded-xl shadow-lg mx-auto mt-8"
+          />
+        </section>
+
+        {/* Courses Section */}
+        <section id="courses" className="py-16 container mx-auto">
+          <h2 className="text-3xl font-bold mb-8 text-center text-indigo-700">Popular Courses</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {courses.map((course) => (
+              <div
+                key={course.id}
+                className="bg-white rounded-xl shadow-lg p-4 hover:shadow-xl transition"
+              >
+                <img
+                  src={course.img}
+                  alt={course.title}
+                  className="rounded-lg w-full h-40 object-cover"
+                />
+                <h3 className="text-xl font-semibold mt-4">{course.title}</h3>
+                <p className="text-gray-600 text-sm mb-2">{course.desc}</p>
+                <p className="text-indigo-600 font-bold mb-3">${course.price}</p>
+                <button className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
+                  Enroll Now
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section id="features" className="py-16 bg-white">
+          <div className="container mx-auto grid md:grid-cols-3 gap-8 text-center">
+            <div className="p-6 shadow rounded-lg hover:bg-indigo-50">
+              <h3 className="text-xl font-semibold mb-2">Expert Mentors</h3>
+              <p className="text-gray-600">Learn from industry experts with years of experience.</p>
+            </div>
+            <div className="p-6 shadow rounded-lg hover:bg-indigo-50">
+              <h3 className="text-xl font-semibold mb-2">Flexible Learning</h3>
+              <p className="text-gray-600">Study at your own pace with lifetime access to courses.</p>
+            </div>
+            <div className="p-6 shadow rounded-lg hover:bg-indigo-50">
+              <h3 className="text-xl font-semibold mb-2">Certification</h3>
+              <p className="text-gray-600">Get certified and boost your career opportunities.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* About Section */}
+        <section id="about" className="text-center py-16 bg-gradient-to-r from-indigo-50 to-purple-50">
+          <h2 className="text-3xl font-bold mb-4 text-indigo-700">About EduLearn</h2>
+          <p className="text-gray-600 max-w-xl mx-auto">
+            EduLearn is an online platform designed to help learners gain practical skills in technology, design, and business. 
+            Our mission is to make education affordable and accessible to everyone worldwide.
+          </p>
+        </section>
+
+        {/* Contact Section */}
+        <section id="contact" className="py-16 bg-gray-50">
+          <div className="max-w-lg mx-auto text-center">
+            <h2 className="text-3xl font-bold mb-4 text-indigo-700">Contact Us</h2>
+            <form className="space-y-4">
+              <input
+                type="text"
+                placeholder="Your Name"
+                className="w-full p-3 border rounded-lg"
+              />
+              <input
+                type="email"
+                placeholder="Your Email"
+                className="w-full p-3 border rounded-lg"
+              />
+              <textarea
+                placeholder="Your Message"
+                className="w-full p-3 border rounded-lg"
+                rows={4}
+              />
+              <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                Send
+              </button>
+            </form>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white text-center p-4">
+        <p>© 2025 EduLearn. All rights reserved.</p>
       </footer>
     </div>
   );
